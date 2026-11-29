@@ -272,10 +272,37 @@ const initialNotifications = [
   },
 ]
 
-const demoUsers = initialDemoUsers
-const complaints = initialComplaints
-const permissions = initialPermissions
-const notifications = initialNotifications
+const dataDir = path.join(__dirname, 'data')
+
+function loadJson(fileName, fallback) {
+  try {
+    const filePath = path.join(dataDir, fileName)
+    if (fs.existsSync(filePath)) {
+      const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'))
+      if (Array.isArray(data) && data.length > 0) return data
+    }
+  } catch (err) {
+    console.error(`Error loading ${fileName}:`, err.message)
+  }
+  return fallback
+}
+
+function saveJson(fileName, data) {
+  try {
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true })
+    }
+    const filePath = path.join(dataDir, fileName)
+    fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8')
+  } catch (err) {
+    console.error(`Error saving ${fileName}:`, err.message)
+  }
+}
+
+const demoUsers = loadJson('users.json', initialDemoUsers)
+const complaints = loadJson('complaints.json', initialComplaints)
+const permissions = loadJson('permissions.json', initialPermissions)
+const notifications = loadJson('notifications.json', initialNotifications)
 
 const permissionStages = (type) => [
   'Department Head',
@@ -419,6 +446,7 @@ app.post('/api/auth/register', async (req, res) => {
   }
 
   demoUsers.push(newUser)
+  saveJson('users.json', demoUsers)
   await saveRecord('users', newUser)
 
   return res.status(201).json({
@@ -568,6 +596,7 @@ app.post('/api/auth/reset-password', async (req, res) => {
 
   // OTP is verified! Securely hash and update password
   user.password = hashPassword(newPassword)
+  saveJson('users.json', demoUsers)
   await saveRecord('users', user)
   passwordResetOtps.delete(emailKey)
 
@@ -655,6 +684,7 @@ app.post('/api/users', async (req, res) => {
   }
 
   demoUsers.unshift(newUser)
+  saveJson('users.json', demoUsers)
   await saveRecord('users', newUser)
 
   res.status(201).json({
@@ -684,6 +714,7 @@ app.patch('/api/users/:id', async (req, res) => {
   if (role) user.role = role
   if (password) user.password = hashPassword(password)
 
+  saveJson('users.json', demoUsers)
   await saveRecord('users', user)
   res.json({ message: 'Profile updated successfully', user: getSafeUser(user) })
 })
@@ -695,6 +726,7 @@ app.delete('/api/users/:id', async (req, res) => {
     return res.status(404).json({ message: 'User not found' })
   }
   const removed = demoUsers.splice(index, 1)[0]
+  saveJson('users.json', demoUsers)
   await saveCollection('users', demoUsers)
   res.json({ message: `User ${removed.name} deleted successfully` })
 })
