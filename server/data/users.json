@@ -202,5 +202,15 @@
     "department": "CSE",
     "batch": "2026",
     "password": "scrypt$9c717a358a621f568cdee7b681e9aa84$5302c0d94658dc8a451643216489c3def3ef3d08616f2574b9d41a4279232f7fd808f84106a90349474d4506abf8de3d7507ded83628c6ac3dc2e82f1790a282"
+  },
+  {
+    "id": "24001001910",
+    "rollNumber": "24001001910",
+    "name": "Md Raza",
+    "email": "mdrazaali151@gmail.com",
+    "role": "student",
+    "department": "CSE",
+    "batch": "2026",
+    "password": "scrypt$3d98c32f85f78b9a412ca400124f3805$267796861a141f4ab4dc87a0eddff69af9393bc4aa77de3ddc439d5ff022f1e75a7bf342d1ccf380a05cd35924189305ec089fe4613ccb8c03fc5b21235778b0"
   }
 ]

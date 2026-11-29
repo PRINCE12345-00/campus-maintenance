@@ -16,6 +16,7 @@ import { useAppContext } from '../../context/AppContext'
 import StatusBadge from '../../components/StatusBadge'
 import { permissionsApi } from '../../services/api'
 import { getPermissionChain, getPermissionStageLabel } from '../../utils/approvalWorkflow'
+import { getEmailDeliveryMessage } from '../../utils/emailNotifications'
 import { triggerMobileNotification } from '../../utils/mobileNotifications'
 
 const statusOptions = ['All', 'Pending Approval', 'Under Review', 'Changes Requested', 'Approved', 'Rejected']
@@ -59,17 +60,10 @@ export default function AdminPermissionsPage() {
     const studentEmail = permissionItem?.submittedByEmail || 'student@dcrust.in'
 
     try {
-      const defaultComment = decision === 'final_approve'
-        ? 'Full final approval granted by University Administration'
-        : 'Approved by University Administration'
-
-      const { data } = await permissionsApi.review(id, decision, 'admin', comment || defaultComment)
+        const { data } = await permissionsApi.review(id, decision, 'admin', comment)
       setPermissions((prev) => prev.map((permission) => (permission.id === id ? data : permission)))
-
-      // Clear comment for this item
       setComments((prev) => ({ ...prev, [id]: '' }))
 
-      // Trigger mobile lock-screen push notification to student
       triggerMobileNotification({
         title: decision === 'final_approve'
           ? 'Permission Fully Approved!'
@@ -83,47 +77,10 @@ export default function AdminPermissionsPage() {
         tag: `perm-${id}-${Date.now()}`,
       })
 
-      setSuccessBanner(
-        decision === 'final_approve'
-          ? `✓ Full Final Approval Granted! Student notified via Email & Mobile Push (${studentEmail}).`
-          : decision === 'approve'
-          ? `✓ Current stage approved & advanced! Student notified via Email & Mobile Push (${studentEmail}).`
-          : decision === 'return'
-          ? `✓ Revision requested! Feedback note sent to student (${studentEmail}).`
-          : `✓ Permission rejected. Decision details sent to student (${studentEmail}).`
-      )
-    } catch {
-      // Local fallback in state
-      const now = new Date().toISOString()
-      const isApprovedDecision = decision === 'approve' || decision === 'final_approve'
-      const updatedStatus = isApprovedDecision ? 'Approved' : decision === 'return' ? 'Changes Requested' : 'Rejected'
-
-      const updated = {
-        ...permissionItem,
-        status: updatedStatus,
-        currentStage: decision === 'final_approve' ? null : permissionItem?.currentStage,
-        approvalHistory: [
-          ...(permissionItem?.approvalHistory || []),
-          {
-            stage: 'University Administration',
-            status: updatedStatus,
-            date: now,
-            note: comment || (decision === 'final_approve' ? 'Final approval granted' : 'Approved by Admin'),
-          },
-        ],
-      }
-
-      setPermissions((prev) => prev.map((p) => (p.id === id ? updated : p)))
-
-      // Trigger mobile alert
-      triggerMobileNotification({
-        title: `Permission ${updatedStatus}: ${permissionItem?.title}`,
-        message: `Your permission request was updated to ${updatedStatus}.`,
-        url: `/student/permission/${id}`,
-        tag: `perm-${id}`,
-      })
-
-      setSuccessBanner(`✓ Permission updated to ${updatedStatus} and notification dispatched to student!`)
+      const decisionMessage = decision === 'approve' ? 'Decision recorded.' : decision === 'return' ? 'Request returned with feedback.' : 'Request rejected.'
+      setSuccessBanner(`${decisionMessage} ${getEmailDeliveryMessage(data.notificationResults)}${studentEmail ? ` (${studentEmail})` : ''}`)
+    } catch (error) {
+      setSuccessBanner(error?.response?.data?.message || 'Could not update this approval. Check that the backend is running.')
     } finally {
       setLoadingAction((prev) => ({ ...prev, [id]: null }))
       setTimeout(() => setSuccessBanner(''), 6000)

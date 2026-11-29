@@ -3,8 +3,13 @@ import { motion } from 'framer-motion'
 import { ArrowDown, ArrowRight, Building2, CheckCircle2, ClipboardCheck, Droplets, FlaskConical, Gauge, Lightbulb, Mail, MapPin, Menu, MonitorCog, Phone, Send, ShieldCheck, Sparkles, SprayCan, Wrench, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import campusPhoto from '../../pictures/background.jpeg'
+import campusPhotoTwo from '../../pictures/background2.jpeg'
+import campusPhotoThree from '../../pictures/background3.jpeg'
+import campusPhotoFour from '../../pictures/background4jpeg?url'
+import campusPhotoFive from '../../pictures/background5.jpeg'
+import campusPhotoSix from '../../pictures/background6.jpeg'
 import logo from '../../pictures/logo.jpeg'
-import { complaintsApi, permissionsApi } from '../services/api'
+import { complaintsApi, newsletterApi, permissionsApi } from '../services/api'
 import './LandingPagePremium.css'
 
 function YoutubeIcon({ size = 16, className = '' }) {
@@ -69,6 +74,11 @@ const steps = [
   { icon: CheckCircle2, title: 'Issue resolved', description: 'Follow the request through to its final status.' },
 ]
 
+const heroTitleFirstLine = 'SMART CAMPUS.'
+const heroTitleSecondLine = 'BETTER LIVING.'
+const heroTitleLength = heroTitleFirstLine.length + heroTitleSecondLine.length
+const heroBackgrounds = [campusPhoto, campusPhotoTwo, campusPhotoThree, campusPhotoFour, campusPhotoFive, campusPhotoSix]
+
 const reveal = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
@@ -78,74 +88,51 @@ export default function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [metrics, setMetrics] = useState(null)
+  const [typedTitleLength, setTypedTitleLength] = useState(0)
+  const [activeBackground, setActiveBackground] = useState(0)
   const [devContactOpen, setDevContactOpen] = useState(false)
   const [newsletterEmail, setNewsletterEmail] = useState('')
-  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false)
-  const [typewriterText1, setTypewriterText1] = useState('')
-  const [typewriterText2, setTypewriterText2] = useState('')
-  const [isFading, setIsFading] = useState(false)
-
-  const handleNewsletterSubmit = (e) => {
-    e.preventDefault()
-    if (!newsletterEmail.trim()) return
-    setNewsletterSubscribed(true)
-    setNewsletterEmail('')
-    setTimeout(() => setNewsletterSubscribed(false), 4000)
-  }
+  const [newsletterMessage, setNewsletterMessage] = useState('')
+  const [newsletterLoading, setNewsletterLoading] = useState(false)
 
   useEffect(() => {
-    let isCancelled = false
-    const text1 = 'SMART CAMPUS.'
-    const text2 = 'BETTER LIVING.'
-    const charSpeed = 80
-    const interLinePause = 220
-    const readingPause = 4500
-    const fadeOutSpeed = 350
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
-    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-
-    const runTypewriter = async () => {
-      await sleep(300)
-
-      while (!isCancelled) {
-        setIsFading(false)
-        setTypewriterText1('')
-        setTypewriterText2('')
-        await sleep(150)
-        if (isCancelled) break
-
-        for (let i = 1; i <= text1.length; i++) {
-          if (isCancelled) return
-          setTypewriterText1(text1.slice(0, i))
-          await sleep(charSpeed)
-        }
-
-        if (isCancelled) break
-        await sleep(interLinePause)
-
-        for (let j = 1; j <= text2.length; j++) {
-          if (isCancelled) return
-          setTypewriterText2(text2.slice(0, j))
-          await sleep(charSpeed)
-        }
-
-        if (isCancelled) break
-        await sleep(readingPause)
-
-        if (isCancelled) break
-        setIsFading(true)
-        await sleep(fadeOutSpeed)
-      }
-    }
-
-    runTypewriter()
-
-    return () => {
-      isCancelled = true
-    }
+    const backgroundTimer = window.setInterval(() => {
+      setActiveBackground((index) => (index + 1) % heroBackgrounds.length)
+    }, 8000)
+    return () => window.clearInterval(backgroundTimer)
   }, [])
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTypedTitleLength(heroTitleLength)
+      return undefined
+    }
 
+    if (typedTitleLength >= heroTitleLength) return undefined
+
+    const delay = typedTitleLength === 0 ? 350 : 95
+    const typingTimer = window.setTimeout(() => {
+      setTypedTitleLength((length) => Math.min(length + 1, heroTitleLength))
+    }, delay)
+
+    return () => window.clearTimeout(typingTimer)
+  }, [typedTitleLength])
+  const handleNewsletterSubmit = async (e) => {
+    e.preventDefault()
+    setNewsletterLoading(true)
+    setNewsletterMessage('')
+    try {
+      const { data } = await newsletterApi.subscribe(newsletterEmail.trim())
+      setNewsletterMessage(data.message || 'Thank you for subscribing!')
+      setNewsletterEmail('')
+    } catch (error) {
+      setNewsletterMessage(error?.response?.data?.message || 'Could not subscribe right now. Please try again later.')
+    } finally {
+      setNewsletterLoading(false)
+    }
+  }
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24)
@@ -217,21 +204,30 @@ export default function LandingPage() {
 
       <main>
         <section id="home" className="landing-hero">
-          <div className="landing-hero-background" style={{ backgroundImage: `url(${campusPhoto})` }} aria-hidden="true" />
+          {heroBackgrounds.map((image, index) => (
+            <div
+              key={image}
+              className={`landing-hero-background${index === activeBackground ? ' is-active' : ''}`}
+              style={{ backgroundImage: `url(${image})` }}
+              aria-hidden="true"
+            />
+          ))}
+          <div className="landing-cloud-drift" aria-hidden="true">
+            <span className="landing-cloud landing-cloud-one" />
+            <span className="landing-cloud landing-cloud-two" />
+          </div>
           <div className="landing-hero-inner landing-shell">
             <div className="landing-hero-copy">
               <p className="landing-eyebrow">
                 <Sparkles size={15} /> CAMPUS MAINTENANCE, REIMAGINED
               </p>
-              <motion.h1
-                className={`landing-hero-title${isFading ? ' is-fading' : ''}`}
-                initial={{ opacity: 0, y: 22 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75 }}
-              >
-                {typewriterText1 || '\u00A0'}
-                <br />
-                <span>{typewriterText2 || '\u00A0'}</span>
+              <motion.h1 aria-label={`${heroTitleFirstLine} ${heroTitleSecondLine}`} initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75 }}>
+                <span className="landing-typing-text" aria-hidden="true">
+                  {heroTitleFirstLine.slice(0, typedTitleLength)}
+                  <br />
+                  <span>{heroTitleSecondLine.slice(0, Math.max(0, typedTitleLength - heroTitleFirstLine.length))}
+                  </span>
+                </span>
               </motion.h1>
               <p className="landing-hero-description">
                 Making campus maintenance smarter, faster and more transparent. Report issues, track progress and keep your campus running smoothly.
@@ -458,15 +454,14 @@ export default function LandingPage() {
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     required
+                    disabled={newsletterLoading}
                     className="newsletter-input"
                   />
-                  <button type="submit" className="newsletter-submit-btn" aria-label="Subscribe to updates">
-                    <ArrowRight size={17} />
+                  <button type="submit" className="newsletter-submit-btn" aria-label="Subscribe to updates" disabled={newsletterLoading}>
+                    {newsletterLoading ? '…' : <ArrowRight size={17} />}
                   </button>
                 </form>
-                {newsletterSubscribed && (
-                  <p className="newsletter-status-msg">Thank you for subscribing!</p>
-                )}
+                {newsletterMessage && <p className="newsletter-status-msg" role="status">{newsletterMessage}</p>}
               </div>
             </div>
           </div>

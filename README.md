@@ -1,97 +1,44 @@
 # Smart Campus Maintenance and Predictive Analytics Platform
 
-An industry-grade, AI-powered Smart Campus Maintenance, Predictive Analytics, and Intelligent Complaint Management Platform for Deenbandhu Chhotu Ram University of Science and Technology (DCRUST), Murthal.
+A campus maintenance and complaint management platform for Deenbandhu Chhotu Ram University of Science and Technology (DCRUST), Murthal. It includes student and administration workflows, PostgreSQL-backed records when configured, and a separate AI/ML service for maintenance analytics.
 
----
+## Features
 
-## 🚀 Key AI & Engineering Capabilities
+- Student and administration dashboards, authentication, and profiles
+- Complaint submission, tracking, evidence review, progress updates, and notifications
+- Educational and cultural permission approval workflows
+- Analytics and ML-assisted complaint categorization and priority prediction
+- Predictive maintenance insights, resolution-time estimates, and image inspection tools
+- PostgreSQL persistence for users, complaints, permissions, notifications, and newsletter subscribers when `DATABASE_URL` is configured
 
-1. **Complaint Category Classification:**
-   - NLP pipeline comparing TF-IDF + Calibrated Logistic Regression, Linear SVM, Random Forest, and XGBoost.
-   - Calibrated probabilities with Brier score optimization and automated confidence thresholding.
+## Technology stack
 
-2. **Priority Assessment & Safety Escalation:**
-   - Multi-feature classification (Text, Location, Domain signals).
-   - Real-time emergency hazard detection (fire, electrical sparks, gas leaks, structural collapse) with automatic escalation to High priority.
+- **Frontend:** React 19, Vite, Tailwind CSS, React Router, Recharts, Lucide, Axios
+- **Backend:** Node.js, Express, PostgreSQL (`pg`), Nodemailer, optional Twilio notifications
+- **AI/ML service:** Python, FastAPI, scikit-learn, pandas, NumPy; additional model dependencies are listed in `ml-service/requirements.txt`
 
-3. **Advanced Resolution Time Prediction (No Clamps):**
-   - Pure machine learning regressor (Random Forest Regressor, MAE 3.84 days, RMSE 4.54 days) trained strictly on resolved records with **zero target leakage**.
-   - Dynamically computes **Expected Resolution Date** and **Remaining Days** with overdue tracking.
-   - Delay Risk Categorization: *On Track*, *At Risk*, *Delayed*, *High Urgency SLA*.
+## Getting started
 
-4. **Predictive Maintenance & Failure Hotspots:**
-   - Dynamic campus location risk scoring: incident volume weighted against critical hazard proportion.
-   - Monthly time-series trend analysis and quarterly demand forecasting.
-   - Automated preventive maintenance action recommendations.
+1. Install the Node dependencies with `npm install`.
+2. Copy `.env.example` to `.env`. Set `DATABASE_URL` to a real PostgreSQL connection string and set `DATABASE_SSL=true` if required by the provider. Keep `.env` private and never expose the database URL in frontend settings.
+3. Run the application with `npm run dev`. This starts the Vite frontend and Node API. Without `DATABASE_URL`, local development uses temporary in-memory demo data, which is lost when the backend restarts. Production startup requires `DATABASE_URL`.
+4. Optionally start the Python ML service using the instructions in [ml-service/README.md](ml-service/README.md).
+5. Create a production frontend build with `npm run build`.
 
-5. **Explainable AI (SHAP & Feature Attribution):**
-   - Dynamic local feature attribution providing human-readable explanations of AI triage decisions in the Student & Admin views.
+The API automatically creates a PostgreSQL table named `campus_records`, then seeds demo records for any entity without existing rows. It stores records under `users`, `complaints`, `permissions`, `notifications`, and `subscribers` entity values. Check `/api/health` on the backend; `databaseConfigured` should be `true` when the environment includes `DATABASE_URL`.
 
-6. **Smart Complaint Routing:**
-   - Rule and optimization-based dispatch recommending specialized campus teams (e.g. Sanitation & Water Works, Electrical Cell) and targeted turnaround SLAs.
+For deployment, deploy the Node backend separately from the Vite frontend. Configure `DATABASE_URL` and (if needed) `DATABASE_SSL` on the backend host. Set `VITE_API_BASE_URL` to the deployed API base URL on the frontend host before building/deploying the frontend. The included Vercel rewrite serves the frontend SPA; it does not deploy or proxy the Express API.
 
-7. **RAG-Powered AI Maintenance Chatbot:**
-   - Interactive assistant leveraging a TF-IDF vector knowledge base of campus maintenance policies, emergency guidelines, and live complaint status lookup.
+SMTP and Twilio configuration is optional. Configure those variables on the backend only when email/SMS delivery is required. Without SMTP, email notifications run in dry-run mode.
 
-8. **Computer Vision Inspection Module:**
-   - Image analysis pipeline verifying resolution, sharpness (blur detection), and damage signatures for uploaded complaint photos.
+## Demo credentials
 
-9. **Persistent Data Storage:**
-   - File-backed persistent database (`server/data/database.json`) ensuring all complaints, status updates, timelines, and email logs persist across server restarts.
+- Student: `aarav@student.dcrust.in` / `student123`
+- Admin: `chahalprince0481@gmail.com` / `prince@123`
+- CSE Department Head: `hod.cse@dcrust.in` / `hod12345`
 
----
+These are demonstration credentials only. The authentication implementation is not suitable for real personal or production data without further security work.
 
-## 🛠️ Technology Stack
+## Retraining ML models
 
-- **Frontend:** React 19, Vite 8, Tailwind CSS, Recharts, Lucide Icons
-- **Backend API:** Node.js, Express.js (Port 5000), Nodemailer, Twilio, Persistent JSON Store
-- **AI/ML Service:** Python 3.11, FastAPI (Port 8000), Scikit-Learn 1.6, XGBoost 3.2, SHAP 0.51, Pandas, NumPy
-
----
-
-## ⚡ Execution Instructions
-
-### Step 1: Start Python AI & ML Microservice
-```bash
-cd campus-maintenance
-# Run using Python 3.11
-python ml-service/app.py
-```
-*Service will be active on:* `http://127.0.0.1:8000`  
-*Interactive Swagger API Docs:* `http://127.0.0.1:8000/docs`
-
-### Step 2: Start Node.js Backend Server
-```bash
-cd campus-maintenance
-node server/server.js
-```
-*Backend API will be active on:* `http://localhost:5000`
-
-### Step 3: Start React Frontend
-```bash
-cd campus-maintenance
-npm run dev
-```
-*Frontend will be active on:* `http://localhost:5173`
-
----
-
-## 📊 Retraining Production ML Models
-
-To rerun dataset cleaning, leakage checks, and retrain all production models:
-```bash
-cd campus-maintenance/ml-service
-# 1. Run Data Engineering & Quality Pipeline
-python data_pipeline.py
-
-# 2. Run Multi-Model Benchmark & Serialization
-python train_production_models.py
-```
-
----
-
-## 👤 Demo Authentication Accounts
-
-- **Student:** `aarav@student.dcrust.in` / `student123`
-- **Admin:** `chahalprince0481@gmail.com` / `prince@123`
-- **HOD CSE:** `hod.cse@dcrust.in` / `hod12345`
+From `ml-service/`, run the data pipeline and production model trainer as described in [ml-service/README.md](ml-service/README.md). The ML API may not return predictions until labelled data has been prepared and models trained.
