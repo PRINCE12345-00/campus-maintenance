@@ -75,7 +75,7 @@
     "role": "student",
     "department": "CSE",
     "batch": "2026",
-    "password": "scrypt$89f75b06534f67175c50e1acddb00593$6c86e0ce6a50bac15a4842fceba73fdd89b6a6f1bdb8d01249b48a7ab0454996db807cde596f16f7b33936db588a035385be6c1cc3ab54eb0cb408cb126a7633",
+    "password": "scrypt$b84dc3b239251f7e1cfcc57a4e5f5670$389c9661a663552c2403bee52eea9c1c8d8f060a0504ac3d655ac2f3fb72d055651f7c111cec1d00044d9d94e4bc67bc160c691aa6bb4291a1f9616a636c6108",
     "hostel": "BH-1 Room No. 366",
     "phone": "+91 9306817255"
   },
@@ -100,5 +100,107 @@
     "password": "scrypt$37b9b7220b1d0870ad74ddf546b24e72$8853bf696119158ef58c727fdf2f31744483a876e47e99733f59a7b0153ea01654c0f72430c7127b9a76391be1ffd50162e55bfc197aabfd3769cd449ca77350",
     "hostel": "BH - 1 Room No. 365",
     "phone": "+91 6200679148"
+  },
+  {
+    "id": "24001003085",
+    "rollNumber": "24001003085",
+    "name": "Nitin Kumar",
+    "email": "nksulekh100@gmail.com",
+    "role": "student",
+    "department": "ECE",
+    "batch": "2026",
+    "password": "scrypt$320b26ac7d3c44083d673568f408837d$786f8fdb49b0938ef3f700fb5c30b4bc58e7b11981f6170179a5076934f0a3efd9e2ed2893ef07be6df5cbf53633196ccf1698256bd98b39306604937536786b"
+  },
+  {
+    "id": "23001001089",
+    "rollNumber": "23001001089",
+    "name": "Prem",
+    "email": "pk9957072@gmail.com",
+    "role": "student",
+    "department": "CSE",
+    "batch": "2026",
+    "password": "scrypt$fb783f07cc1db9e621e93242be092749$29f5cf449e52c39ed27080dd9181e266165b4e29c03238210ea9935d5ec1fdb58d1d30f87d2d59389d6380bba61dee59fec51114d8f232305f38815dfa63ae34"
+  },
+  {
+    "id": "23001002089",
+    "rollNumber": "23001002089",
+    "name": "Mohan Sharma",
+    "email": "mohansharma@gmail.com",
+    "role": "student",
+    "department": "EE",
+    "batch": "2026",
+    "password": "scrypt$43bb691a436627a10a7d75417780d81d$0ebedb7e3d190535b72c1f224ed7bf3e51bb04f2cafe7eb5454e1cf84cdaddd45fabcb4dab3cd6a7f7e92ebebf25217614ca529ba5d61ff847b96ca9a5967117"
+  },
+  {
+    "id": "23001001071",
+    "rollNumber": "23001001071",
+    "name": "Parth",
+    "email": "mdraza9505@gmail.com",
+    "role": "student",
+    "department": "CSE",
+    "batch": "2026",
+    "password": "scrypt$210a2f140b0c29e2405570967c26347a$78420e7bcb7bedcf47fda897fa9591412754e0700f31a5306e01e2dd9a2f31299c9b561c1d3fd96c0090b9d05a713575ae421ded513f24ece1aa611bd3153c2b"
+  },
+  {
+    "id": "23001001098",
+    "rollNumber": "23001001098",
+    "name": "Ravina",
+    "email": "reenuydv5657@gmail.com",
+    "role": "student",
+    "department": "CSE",
+    "batch": "2026",
+    "password": "scrypt$047f0864d41f83ab8e8ce045cf34f510$7d4c166f9f5000e93d386597c9281e630d22f43dc6a94be787120cffd4b2f30963c26b19d82c665d581e5f8acc013e63a296c3a548f0e0b399352e05d639849e"
+  },
+  {
+    "id": "23001001015",
+    "rollNumber": "23001001015",
+    "name": "Dinesh",
+    "email": "sharma4545@gmail.com",
+    "role": "student",
+    "department": "CSE",
+    "batch": "2026",
+    "password": "scrypt$c71c3655798ce52ab6db035d5e6effd9$53ff2a654767e2a486a323e65cf450eb9e584f5fc422a2030b3552a2f35b31a18abdb23060aae1c9350f7293410d4f64e08756ca5a21a7a4ba2d70bf3ffb6ce7"
+  },
+  {
+    "id": "23001001085",
+    "rollNumber": "23001001085",
+    "name": "Prashant Tomar",
+    "email": "prashanttomar7889@gmail.com",
+    "role": "student",
+    "department": "CSE",
+    "batch": "2026",
+    "password": "scrypt$699ec8d235c6be2b5ee0ccb59fac66ed$5c6d021aa462d32f5b8ddad043acb336f802ed8b5ac737253a7a7fa21a67d89871be9e1639c5b37b45b557d4cf89b67aba3f605a79768f0838467bddda9e9b7a"
+  },
+  {
+    "id": "23001001084",
+    "rollNumber": "23001001084",
+    "name": "Pranjal Dalal",
+    "email": "pranjaldalal1803@gmail.com",
+    "role": "student",
+    "department": "CSE",
+    "batch": "2026",
+    "password": "scrypt$c7e79c2793d3149446227b86f3b1ecdd$6b3cd41d239ec7d49e4fd1cb7c15aaead4f4b31223b117790d4aedb53803912e4d6d755eb4da8443ba660ed9baedd41c47bee5574959922f48aea59900fa305c",
+    "hostel": "Boys Hostel Block A, Room 204",
+    "phone": "+91 98765 43210"
+  },
+  {
+    "id": "23001001083",
+    "rollNumber": "23001001083",
+    "name": "Pradeep Soni",
+    "email": "mayurkumarrathor@gmail.com",
+    "role": "student",
+    "department": "CSE",
+    "batch": "2026",
+    "password": "scrypt$6ac5e263247dfd99c36e53f40ecb7cc6$9b1ed77663d97f3137ad36a955ed69a66ac89a81a46e6a9ebcae0729f2c039b7ff70d3993fa9e12443a2ea1fae276e348ca48a1cc519924dd276f35654561fad"
+  },
+  {
+    "id": "23001001087",
+    "rollNumber": "23001001087",
+    "name": "Preeti Antil",
+    "email": "antil.preeti02@gmail.com",
+    "role": "student",
+    "department": "CSE",
+    "batch": "2026",
+    "password": "scrypt$9c717a358a621f568cdee7b681e9aa84$5302c0d94658dc8a451643216489c3def3ef3d08616f2574b9d41a4279232f7fd808f84106a90349474d4506abf8de3d7507ded83628c6ac3dc2e82f1790a282"
   }
 ]

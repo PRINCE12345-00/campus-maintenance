@@ -1,23 +1,23 @@
 [
   {
-    "id": "PER-1795008502565",
-    "type": "Cultural",
-    "title": "Annual Cultural Fest 2026",
-    "purpose": "To organize and participate in cultural activities, including dance, music, singing, and other performances to encourage student creativity and teamwork.",
-    "date": "2026-11-28",
-    "location": "NCC Ground",
+    "id": "PER-1795970361767",
+    "type": "Educational",
+    "title": "Industrial Visit to IT Company",
+    "purpose": "To provide practical industry exposure to CSE students and help them understand real-world software development processes.",
+    "date": "2026-12-20",
+    "location": "Main Gate / University Campus",
     "status": "Pending Approval",
-    "currentStage": "Cultural Coordinator",
+    "currentStage": "Department Head",
     "approvalChain": [
       {
         "stage": "Department Head",
-        "status": "Approved",
-        "decidedAt": "2026-11-18T13:29:02.056Z",
-        "comment": "Stage (Department) approved by Administration. Advanced to next office."
+        "status": "Pending",
+        "decidedAt": null,
+        "comment": ""
       },
       {
-        "stage": "Cultural Coordinator",
-        "status": "Pending",
+        "stage": "Technical Coordinator",
+        "status": "Waiting",
         "decidedAt": null,
         "comment": ""
       },
@@ -44,44 +44,84 @@
       {
         "stage": "Submission",
         "status": "Submitted",
-        "date": "2026-11-18T13:28:22.569Z",
+        "date": "2026-11-29T16:39:21.800Z",
         "note": "Request submitted for approval."
-      },
-      {
-        "stage": "Department Head",
-        "status": "Approved",
-        "date": "2026-11-18T13:29:02.056Z",
-        "note": "Stage (Department) approved by Administration. Advanced to next office."
       }
     ],
-    "submittedBy": "RIshabh Gupta",
-    "submittedById": "23001001100",
-    "submittedByEmail": "rklife00143@gmail.com",
+    "submittedBy": "Preeti Antil",
+    "submittedById": "23001001087",
+    "submittedByEmail": "antil.preeti02@gmail.com",
     "department": "CSE",
     "submittedByDepartment": "CSE",
     "destination": "CSE",
     "faculty": "Department Faculty",
-    "details": "Approximately 20 students will participate. A faculty coordinator will supervise the event. Required sound systems and stage arrangements will be managed by the organizing team.",
-    "emailUpdates": [
-      {
-        "id": "EML-PER-1795008548931",
-        "date": "2026-11-18T13:29:02.056Z",
-        "sender": "Campus Admin (Prince Chahal)",
-        "recipient": "rklife00143@gmail.com",
-        "subject": "Permission Update: Annual Cultural Fest 2026",
-        "message": "Your permission request for \"Annual Cultural Fest 2026\" was approved by University Administration. It is now awaiting review from: Cultural Coordinator. Note: Stage (Department) approved by Administration. Advanced to next office.",
-        "status": "Pending Approval",
-        "delivered": true
-      }
-    ]
+    "details": "Expected participants: 45 students. Faculty coordinators: 2. Transportation arrangements required."
   },
   {
-    "id": "PER-1795008499462",
+    "id": "PER-1795970226873",
+    "type": "Educational",
+    "title": "AI and Machine Learning Workshop",
+    "purpose": "To organize a technical workshop where students can learn about Artificial Intelligence, Machine Learning and their real-world applications.",
+    "date": "2026-12-12",
+    "location": "Seminar Hall, Academic Block A",
+    "status": "Pending Approval",
+    "currentStage": "Department Head",
+    "approvalChain": [
+      {
+        "stage": "Department Head",
+        "status": "Pending",
+        "decidedAt": null,
+        "comment": ""
+      },
+      {
+        "stage": "Technical Coordinator",
+        "status": "Waiting",
+        "decidedAt": null,
+        "comment": ""
+      },
+      {
+        "stage": "DSW",
+        "status": "Waiting",
+        "decidedAt": null,
+        "comment": ""
+      },
+      {
+        "stage": "Registrar",
+        "status": "Waiting",
+        "decidedAt": null,
+        "comment": ""
+      },
+      {
+        "stage": "Vice Chancellor",
+        "status": "Waiting",
+        "decidedAt": null,
+        "comment": ""
+      }
+    ],
+    "approvalHistory": [
+      {
+        "stage": "Submission",
+        "status": "Submitted",
+        "date": "2026-11-29T16:37:06.914Z",
+        "note": "Request submitted for approval."
+      }
+    ],
+    "submittedBy": "Pradeep Soni",
+    "submittedById": "23001001083",
+    "submittedByEmail": "mayurkumarrathor@gmail.com",
+    "department": "CSE",
+    "submittedByDepartment": "CSE",
+    "destination": "CSE",
+    "faculty": "Department Faculty",
+    "details": "Expected participants: 80 students. Faculty support required: 2 members. Projector, Wi-Fi and seating arrangements needed."
+  },
+  {
+    "id": "PER-1795068785647",
     "type": "Cultural",
-    "title": "Annual Cultural Fest 2026",
-    "purpose": "To organize and participate in cultural activities, including dance, music, singing, and other performances to encourage student creativity and teamwork.",
-    "date": "2026-11-28",
-    "location": "NCC Ground",
+    "title": "RPG Event 2026",
+    "purpose": "The Dance Society RPG organize a Event for 1st year students and students are registered on site or Online.",
+    "date": "2026-11-30",
+    "location": "Back Stage of MV Block",
     "status": "Pending Approval",
     "currentStage": "Department Head",
     "approvalChain": [
@@ -120,8 +160,96 @@
       {
         "stage": "Submission",
         "status": "Submitted",
-        "date": "2026-11-18T13:28:19.469Z",
+        "date": "2026-11-19T06:13:05.685Z",
         "note": "Request submitted for approval."
+      }
+    ],
+    "submittedBy": "Mohan Sharma",
+    "submittedById": "23001002089",
+    "submittedByEmail": "mohansharma@gmail.com",
+    "department": "EE",
+    "submittedByDepartment": "EE",
+    "destination": "EE",
+    "faculty": "Department Faculty",
+    "details": "Event is started at 5:00 PM sharp."
+  },
+  {
+    "id": "PER-1795008502565",
+    "type": "Cultural",
+    "title": "Annual Cultural Fest 2026",
+    "purpose": "To organize and participate in cultural activities, including dance, music, singing, and other performances to encourage student creativity and teamwork.",
+    "date": "2026-11-28",
+    "location": "NCC Ground",
+    "status": "Approved",
+    "currentStage": null,
+    "approvalChain": [
+      {
+        "stage": "Department Head",
+        "status": "Approved",
+        "decidedAt": "2026-11-18T13:29:02.056Z",
+        "comment": "Stage (Department) approved by Administration. Advanced to next office."
+      },
+      {
+        "stage": "Cultural Coordinator",
+        "status": "Approved",
+        "decidedAt": "2026-11-19T02:59:18.262Z",
+        "comment": "Approved by University Administration"
+      },
+      {
+        "stage": "DSW",
+        "status": "Approved",
+        "decidedAt": "2026-11-19T03:33:44.573Z",
+        "comment": "Approved by University Administration"
+      },
+      {
+        "stage": "Registrar",
+        "status": "Approved",
+        "decidedAt": "2026-11-19T03:34:14.662Z",
+        "comment": "Approved by University Administration"
+      },
+      {
+        "stage": "Vice Chancellor",
+        "status": "Approved",
+        "decidedAt": "2026-11-19T03:34:38.388Z",
+        "comment": "Approved by University Administration"
+      }
+    ],
+    "approvalHistory": [
+      {
+        "stage": "Submission",
+        "status": "Submitted",
+        "date": "2026-11-18T13:28:22.569Z",
+        "note": "Request submitted for approval."
+      },
+      {
+        "stage": "Department Head",
+        "status": "Approved",
+        "date": "2026-11-18T13:29:02.056Z",
+        "note": "Stage (Department) approved by Administration. Advanced to next office."
+      },
+      {
+        "stage": "Cultural Coordinator",
+        "status": "Approved",
+        "date": "2026-11-19T02:59:18.262Z",
+        "note": "Approved by University Administration"
+      },
+      {
+        "stage": "DSW",
+        "status": "Approved",
+        "date": "2026-11-19T03:33:44.573Z",
+        "note": "Approved by University Administration"
+      },
+      {
+        "stage": "Registrar",
+        "status": "Approved",
+        "date": "2026-11-19T03:34:14.662Z",
+        "note": "Approved by University Administration"
+      },
+      {
+        "stage": "Vice Chancellor",
+        "status": "Approved",
+        "date": "2026-11-19T03:34:38.388Z",
+        "note": "Approved by University Administration"
       }
     ],
     "submittedBy": "RIshabh Gupta",
@@ -131,7 +259,135 @@
     "submittedByDepartment": "CSE",
     "destination": "CSE",
     "faculty": "Department Faculty",
-    "details": "Approximately 20 students will participate. A faculty coordinator will supervise the event. Required sound systems and stage arrangements will be managed by the organizing team."
+    "details": "Approximately 20 students will participate. A faculty coordinator will supervise the event. Required sound systems and stage arrangements will be managed by the organizing team.",
+    "emailUpdates": [
+      {
+        "id": "EML-PER-1795059280899",
+        "date": "2026-11-19T03:34:38.388Z",
+        "sender": "University Administration",
+        "recipient": "rklife00143@gmail.com",
+        "subject": "Permission Update: Annual Cultural Fest 2026",
+        "message": "Your permission request for \"Annual Cultural Fest 2026\" was approved by Vice Chancellor. Final status: Approved.",
+        "status": "Approved",
+        "delivered": true
+      },
+      {
+        "id": "EML-PER-1795059257108",
+        "date": "2026-11-19T03:34:14.662Z",
+        "sender": "University Administration",
+        "recipient": "rklife00143@gmail.com",
+        "subject": "Permission Update: Annual Cultural Fest 2026",
+        "message": "Your permission request for \"Annual Cultural Fest 2026\" was approved by Registrar. It is now awaiting review from: Vice Chancellor.",
+        "status": "Pending Approval",
+        "delivered": true
+      },
+      {
+        "id": "EML-PER-1795059229262",
+        "date": "2026-11-19T03:33:44.573Z",
+        "sender": "University Administration",
+        "recipient": "rklife00143@gmail.com",
+        "subject": "Permission Update: Annual Cultural Fest 2026",
+        "message": "Your permission request for \"Annual Cultural Fest 2026\" was approved by DSW. It is now awaiting review from: Registrar.",
+        "status": "Pending Approval",
+        "delivered": true
+      },
+      {
+        "id": "EML-PER-1795057161185",
+        "date": "2026-11-19T02:59:18.262Z",
+        "sender": "University Administration",
+        "recipient": "rklife00143@gmail.com",
+        "subject": "Permission Update: Annual Cultural Fest 2026",
+        "message": "Your permission request for \"Annual Cultural Fest 2026\" was approved by Cultural Coordinator. It is now awaiting review from: DSW.",
+        "status": "Pending Approval",
+        "delivered": true
+      },
+      {
+        "id": "EML-PER-1795008548931",
+        "date": "2026-11-18T13:29:02.056Z",
+        "sender": "Campus Admin (Prince Chahal)",
+        "recipient": "rklife00143@gmail.com",
+        "subject": "Permission Update: Annual Cultural Fest 2026",
+        "message": "Your permission request for \"Annual Cultural Fest 2026\" was approved by University Administration. It is now awaiting review from: Cultural Coordinator. Note: Stage (Department) approved by Administration. Advanced to next office.",
+        "status": "Pending Approval",
+        "delivered": true
+      }
+    ]
+  },
+  {
+    "id": "PER-1795008499462",
+    "type": "Cultural",
+    "title": "Annual Cultural Fest 2026",
+    "purpose": "To organize and participate in cultural activities, including dance, music, singing, and other performances to encourage student creativity and teamwork.",
+    "date": "2026-11-28",
+    "location": "NCC Ground",
+    "status": "Pending Approval",
+    "currentStage": "Cultural Coordinator",
+    "approvalChain": [
+      {
+        "stage": "Department Head",
+        "status": "Approved",
+        "decidedAt": "2026-11-19T02:57:45.977Z",
+        "comment": "Approved by University Administration"
+      },
+      {
+        "stage": "Cultural Coordinator",
+        "status": "Pending",
+        "decidedAt": null,
+        "comment": ""
+      },
+      {
+        "stage": "DSW",
+        "status": "Waiting",
+        "decidedAt": null,
+        "comment": ""
+      },
+      {
+        "stage": "Registrar",
+        "status": "Waiting",
+        "decidedAt": null,
+        "comment": ""
+      },
+      {
+        "stage": "Vice Chancellor",
+        "status": "Waiting",
+        "decidedAt": null,
+        "comment": ""
+      }
+    ],
+    "approvalHistory": [
+      {
+        "stage": "Submission",
+        "status": "Submitted",
+        "date": "2026-11-18T13:28:19.469Z",
+        "note": "Request submitted for approval."
+      },
+      {
+        "stage": "Department Head",
+        "status": "Approved",
+        "date": "2026-11-19T02:57:45.977Z",
+        "note": "Approved by University Administration"
+      }
+    ],
+    "submittedBy": "RIshabh Gupta",
+    "submittedById": "23001001100",
+    "submittedByEmail": "rklife00143@gmail.com",
+    "department": "CSE",
+    "submittedByDepartment": "CSE",
+    "destination": "CSE",
+    "faculty": "Department Faculty",
+    "details": "Approximately 20 students will participate. A faculty coordinator will supervise the event. Required sound systems and stage arrangements will be managed by the organizing team.",
+    "emailUpdates": [
+      {
+        "id": "EML-PER-1795057069884",
+        "date": "2026-11-19T02:57:45.977Z",
+        "sender": "University Administration",
+        "recipient": "rklife00143@gmail.com",
+        "subject": "Permission Update: Annual Cultural Fest 2026",
+        "message": "Your permission request for \"Annual Cultural Fest 2026\" was approved by Department Head. It is now awaiting review from: Cultural Coordinator.",
+        "status": "Pending Approval",
+        "delivered": true
+      }
+    ]
   },
   {
     "id": "PER-1795008438477",
@@ -216,8 +472,8 @@
     "purpose": "To participate in the annual cultural fest and showcase students talents through dance, music and other cultural activities",
     "date": "2026-11-26",
     "location": "NCC Ground",
-    "status": "Pending Approval",
-    "currentStage": "Registrar",
+    "status": "Approved",
+    "currentStage": null,
     "approvalChain": [
       {
         "stage": "Department Head",
@@ -239,15 +495,15 @@
       },
       {
         "stage": "Registrar",
-        "status": "Pending",
-        "decidedAt": null,
-        "comment": ""
+        "status": "Approved",
+        "decidedAt": "2026-11-19T03:34:19.216Z",
+        "comment": "Approved by University Administration"
       },
       {
         "stage": "Vice Chancellor",
-        "status": "Waiting",
-        "decidedAt": null,
-        "comment": ""
+        "status": "Approved",
+        "decidedAt": "2026-11-19T03:34:44.208Z",
+        "comment": "Approved by University Administration"
       }
     ],
     "approvalHistory": [
@@ -274,6 +530,18 @@
         "status": "Approved",
         "date": "2026-11-17T20:50:39.444Z",
         "note": "Approved by University Administration"
+      },
+      {
+        "stage": "Registrar",
+        "status": "Approved",
+        "date": "2026-11-19T03:34:19.216Z",
+        "note": "Approved by University Administration"
+      },
+      {
+        "stage": "Vice Chancellor",
+        "status": "Approved",
+        "date": "2026-11-19T03:34:44.208Z",
+        "note": "Approved by University Administration"
       }
     ],
     "submittedBy": "Pankaj Kumar",
@@ -285,6 +553,26 @@
     "faculty": "Department Faculty",
     "details": "Expected Participants: 30 Students\nFaculty coordinator will supervise the event. Sound System and stage arrangements will be required.",
     "emailUpdates": [
+      {
+        "id": "EML-PER-1795059287403",
+        "date": "2026-11-19T03:34:44.208Z",
+        "sender": "University Administration",
+        "recipient": "pankajsulekh255@gmail.com",
+        "subject": "Permission Update: Annual Cultural Fest",
+        "message": "Your permission request for \"Annual Cultural Fest\" was approved by Vice Chancellor. Final status: Approved.",
+        "status": "Approved",
+        "delivered": true
+      },
+      {
+        "id": "EML-PER-1795059261537",
+        "date": "2026-11-19T03:34:19.216Z",
+        "sender": "University Administration",
+        "recipient": "pankajsulekh255@gmail.com",
+        "subject": "Permission Update: Annual Cultural Fest",
+        "message": "Your permission request for \"Annual Cultural Fest\" was approved by Registrar. It is now awaiting review from: Vice Chancellor.",
+        "status": "Pending Approval",
+        "delivered": true
+      },
       {
         "id": "EML-PER-1794948639445",
         "date": "2026-11-17T20:50:39.444Z",

@@ -1,5 +1,144 @@
 [
   {
+    "id": "NOT-1795970418734",
+    "userEmail": "antil.preeti02@gmail.com",
+    "title": "[Progress: 50% - In Progress] Water Cooler Not Working",
+    "message": "Dear Preeti Antil,\n\nMaintenance team is on-site and actively fixing the issue. We are working to restore normal operation as quickly as possible.\n\nLocation: Girls Hostel\nComplaint ID: CMP-1795970296438\nCampus Maintenance Cell",
+    "type": "complaint",
+    "complaintId": "CMP-1795970296438",
+    "isRead": true,
+    "createdAt": "2026-11-29T16:40:18.734Z"
+  },
+  {
+    "id": "NOT-1795970361845-7927f69f44a27",
+    "title": "Permission request submitted",
+    "message": "Your permission request for \"Industrial Visit to IT Company\" has been submitted for review.",
+    "type": "permission",
+    "isRead": true,
+    "createdAt": "2026-11-29T16:39:21.845Z",
+    "userEmail": "antil.preeti02@gmail.com"
+  },
+  {
+    "id": "NOT-1795970226956-ca77a8ee73044",
+    "title": "Permission request submitted",
+    "message": "Your permission request for \"AI and Machine Learning Workshop\" has been submitted for review.",
+    "type": "permission",
+    "isRead": false,
+    "createdAt": "2026-11-29T16:37:06.956Z",
+    "userEmail": "mayurkumarrathor@gmail.com"
+  },
+  {
+    "id": "NOT-1795073369508-08df96aa98f3d",
+    "title": "Evidence Verified & Technician Assigned",
+    "message": "Your photo evidence for \"Chairs are broken.\" has been verified by the maintenance office. Work assigned.",
+    "type": "complaint",
+    "isRead": false,
+    "createdAt": "2026-11-19T07:29:29.508Z",
+    "userEmail": "mohansharma@gmail.com"
+  },
+  {
+    "id": "NOT-1795068785725-f901f22e33b7f",
+    "title": "Permission request submitted",
+    "message": "Your permission request for \"RPG Event 2026\" has been submitted for review.",
+    "type": "permission",
+    "isRead": false,
+    "createdAt": "2026-11-19T06:13:05.725Z",
+    "userEmail": "mohansharma@gmail.com"
+  },
+  {
+    "id": "NOT-1795059284208-2542762ef0b2e",
+    "title": "Permission Update: Annual Cultural Fest",
+    "message": "Your permission request for \"Annual Cultural Fest\" was approved by Vice Chancellor. Final status: Approved.",
+    "type": "permission",
+    "isRead": true,
+    "createdAt": "2026-11-19T03:34:44.208Z",
+    "userEmail": "pankajsulekh255@gmail.com"
+  },
+  {
+    "id": "NOT-1795059278389-7216a96f4aa7a",
+    "title": "Permission Update: Annual Cultural Fest 2026",
+    "message": "Your permission request for \"Annual Cultural Fest 2026\" was approved by Vice Chancellor. Final status: Approved.",
+    "type": "permission",
+    "isRead": true,
+    "createdAt": "2026-11-19T03:34:38.389Z",
+    "userEmail": "rklife00143@gmail.com"
+  },
+  {
+    "id": "NOT-1795059259216-4e062cfa513c2",
+    "title": "Permission Update: Annual Cultural Fest",
+    "message": "Your permission request for \"Annual Cultural Fest\" was approved by Registrar. It is now awaiting review from: Vice Chancellor.",
+    "type": "permission",
+    "isRead": true,
+    "createdAt": "2026-11-19T03:34:19.216Z",
+    "userEmail": "pankajsulekh255@gmail.com"
+  },
+  {
+    "id": "NOT-1795059254662-c71f1be0645fb",
+    "title": "Permission Update: Annual Cultural Fest 2026",
+    "message": "Your permission request for \"Annual Cultural Fest 2026\" was approved by Registrar. It is now awaiting review from: Vice Chancellor.",
+    "type": "permission",
+    "isRead": true,
+    "createdAt": "2026-11-19T03:34:14.662Z",
+    "userEmail": "rklife00143@gmail.com"
+  },
+  {
+    "id": "NOT-1795059224574-3f2d0d38ce551",
+    "title": "Permission Update: Annual Cultural Fest 2026",
+    "message": "Your permission request for \"Annual Cultural Fest 2026\" was approved by DSW. It is now awaiting review from: Registrar.",
+    "type": "permission",
+    "isRead": true,
+    "createdAt": "2026-11-19T03:33:44.574Z",
+    "userEmail": "rklife00143@gmail.com"
+  },
+  {
+    "id": "NOT-1795058827850",
+    "userEmail": "pankajsulekh255@gmail.com",
+    "title": "[Progress: 100% - Closed] Cleaning Issue",
+    "message": "Status updated to Closed. Progress is now 100%.",
+    "type": "complaint",
+    "complaintId": "CMP-1795056569786",
+    "isRead": true,
+    "createdAt": "2026-11-19T03:27:07.850Z"
+  },
+  {
+    "id": "NOT-1795057158262-bc4d325b3ea7f",
+    "title": "Permission Update: Annual Cultural Fest 2026",
+    "message": "Your permission request for \"Annual Cultural Fest 2026\" was approved by Cultural Coordinator. It is now awaiting review from: DSW.",
+    "type": "permission",
+    "isRead": true,
+    "createdAt": "2026-11-19T02:59:18.262Z",
+    "userEmail": "rklife00143@gmail.com"
+  },
+  {
+    "id": "NOT-1795057100152",
+    "userEmail": "pankajsulekh255@gmail.com",
+    "title": "[Progress: 100% - Resolved] Water Leaking Issue",
+    "message": "Status updated to Resolved. Progress is now 100%.",
+    "type": "complaint",
+    "complaintId": "CMP-1794917959983",
+    "isRead": true,
+    "createdAt": "2026-11-19T02:58:20.152Z"
+  },
+  {
+    "id": "NOT-1795057065977-da2c81eb07dfd",
+    "title": "Permission Update: Annual Cultural Fest 2026",
+    "message": "Your permission request for \"Annual Cultural Fest 2026\" was approved by Department Head. It is now awaiting review from: Cultural Coordinator.",
+    "type": "permission",
+    "isRead": true,
+    "createdAt": "2026-11-19T02:57:45.977Z",
+    "userEmail": "rklife00143@gmail.com"
+  },
+  {
+    "id": "NOT-1795057047826",
+    "userEmail": "pankajsulekh255@gmail.com",
+    "title": "[Progress: 25% - Assigned] Cleaning Issue",
+    "message": "Status updated to Assigned. Progress is now 25%.",
+    "type": "complaint",
+    "complaintId": "CMP-1795056429998",
+    "isRead": true,
+    "createdAt": "2026-11-19T02:57:27.826Z"
+  },
+  {
     "id": "NOT-1795008587904-d9c1486e9712b",
     "title": "Permission Fully Approved: Innovation Expo 2026",
     "message": "Great news! Your permission request for \"Innovation Expo 2026\" has been granted FULL & FINAL APPROVAL by the University Administration. You may proceed with the activity. Note: Full final approval granted by University Administration",

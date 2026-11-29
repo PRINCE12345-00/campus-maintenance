@@ -42,4 +42,69 @@ export const formatDate = (value) => {
   })
 }
 
+export const normalizeDepartment = (dept) => {
+  if (!dept) return ''
+  const clean = String(dept).trim().toLowerCase().replace(/\s+/g, ' ')
+
+  // Computer Science & Engineering
+  if (/^(cse|cs|comp\s*sci|computer\s*science(\s*(&|and)?\s*engineering)?)$/i.test(clean)) {
+    return 'Computer Science & Engineering'
+  }
+
+  // Electronics & Communication Engineering
+  if (/^(ece|ec|electronics(\s*(&|and)?\s*communication(\s*engineering)?)?)$/i.test(clean)) {
+    return 'Electronics & Communication Engineering'
+  }
+
+  // Mechanical Engineering
+  if (/^(me|mech|mechanical(\s*engineering)?)$/i.test(clean)) {
+    return 'Mechanical Engineering'
+  }
+
+  // Civil Engineering
+  if (/^(ce|civil(\s*engineering)?)$/i.test(clean)) {
+    return 'Civil Engineering'
+  }
+
+  // Electrical Engineering
+  if (/^(ee|electrical(\s*engineering)?)$/i.test(clean)) {
+    return 'Electrical Engineering'
+  }
+
+  // Biotechnology
+  if (/^(bt|biotech|biotechnology)$/i.test(clean)) {
+    return 'Biotechnology'
+  }
+
+  // Management Studies / MBA / BBA
+  if (/^(mba|bba|management(\s*studies)?)$/i.test(clean)) {
+    return 'Management Studies'
+  }
+
+  // Student Affairs / DSW
+  if (/^(student\s*affairs|dsw)$/i.test(clean)) {
+    return 'Student Affairs'
+  }
+
+  // Administrative Office
+  if (/^(admin|administration|administrative(\s*office)?|registrar(\s*office)?)$/i.test(clean)) {
+    return 'Administrative Office'
+  }
+
+  return dept
+}
+
+export const isDepartmentMatch = (userDept, filterDept) => {
+  if (!filterDept || filterDept === 'All Departments') return true
+  if (!userDept) return false
+
+  const normUser = normalizeDepartment(userDept).toLowerCase()
+  const normFilter = normalizeDepartment(filterDept).toLowerCase()
+
+  if (normUser === normFilter) return true
+  if (String(userDept).trim().toLowerCase() === String(filterDept).trim().toLowerCase()) return true
+
+  return false
+}
+
 export const cn = (...classes) => classes.filter(Boolean).join(' ')

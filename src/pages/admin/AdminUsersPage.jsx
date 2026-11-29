@@ -21,6 +21,7 @@ import {
 import { useAppContext } from '../../context/AppContext'
 import { usersApi } from '../../services/api'
 import { triggerMobileNotification } from '../../utils/mobileNotifications'
+import { isDepartmentMatch, normalizeDepartment } from '../../utils/formatters'
 
 const roleFilterOptions = ['All', 'Students', 'Faculty & Authorities']
 const departmentOptions = [
@@ -125,7 +126,15 @@ export default function AdminUsersPage() {
   // Filtered users
   const filteredUsers = useMemo(() => {
     return users.filter((u) => {
-      const searchTarget = [u.name, u.email, u.rollNumber, u.id, u.department, u.hostel].join(' ').toLowerCase()
+      const searchTarget = [
+        u.name,
+        u.email,
+        u.rollNumber,
+        u.id,
+        u.department,
+        normalizeDepartment(u.department),
+        u.hostel,
+      ].join(' ').toLowerCase()
       const matchQ = !query || searchTarget.includes(query.toLowerCase())
 
       const isStudent = u.role === 'student'
@@ -133,7 +142,7 @@ export default function AdminUsersPage() {
         || (roleFilter === 'Students' && isStudent)
         || (roleFilter === 'Faculty & Authorities' && !isStudent)
 
-      const matchD = departmentFilter === 'All Departments' || u.department === departmentFilter
+      const matchD = isDepartmentMatch(u.department, departmentFilter)
 
       return matchQ && matchR && matchD
     })
